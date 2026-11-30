@@ -120,13 +120,60 @@ ul.reads li{font-size:14px;line-height:1.55;margin:0 0 9px}
 padding:9px 13px;border-radius:0 7px 7px 0;margin:12px 0 0;line-height:1.5}
 footer{color:var(--faint);font-size:12px;border-top:1px solid var(--rule);padding-top:16px;
 margin-top:26px;line-height:1.55}
+.front{font-size:14px;line-height:1.45}
+.doc-head.fh{padding:15px 20px;margin-bottom:12px;border-radius:10px}
+.doc-head.fh h1.org{font-size:25px;margin:0 0 5px}
+.ans{display:block;background:#13202b;color:#fff;border-radius:10px;padding:13px 18px;margin:0 0 14px;
+border-left:7px solid #3fa06e}
+.ans.a-narrower{border-left-color:#e3a33b} .ans.a-not_yet{border-left-color:#c8793a}
+.ans .aq{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a7d7bc;font-weight:700}
+.ans .aa{display:block;font-size:26px;font-weight:800;line-height:1.1;margin:4px 0 8px;color:#fff}
+.ans p{margin:0 0 5px;font-size:14px;line-height:1.5;color:#e8eef3}
+.ans p:last-child{margin:0}
+.fsec{margin:0 0 12px}
+.fsec h2{margin:0 0 5px}
+.fsub{font-size:12.5px;color:var(--muted);margin:0 0 8px;line-height:1.45}
+.ftiles{display:flex;gap:9px}
+.ftile{flex:1;border:1px solid var(--rule);border-top:4px solid #13202b;border-radius:8px;padding:10px 11px;background:#fff}
+.ftile.warn{border-top-color:#b4542d} .ftile.good{border-top-color:#0f6e56}
+.ftile .fb{display:block;font-size:21px;font-weight:800;line-height:1.1;color:#13202b}
+.ftile.warn .fb{color:#a3401f} .ftile.good .fb{color:#0f6e56}
+.ftile .fv{display:block;font-size:12.5px;font-weight:600;margin:3px 0 4px;line-height:1.3}
+.ftile .fw{display:block;font-size:12px;color:var(--muted);line-height:1.4}
+.fbars{margin:4px 0 0}
+.fbar{display:flex;align-items:center;margin:0 0 7px}
+.fbar .fl{width:200px;font-size:12.5px;line-height:1.25;padding-right:8px}
+.fbar .ft{flex:1;display:block;height:22px;background:#f2f5f8;border-radius:4px}
+.fbar .ff{display:block;height:22px;background:#c6d3de;color:#13202b;font-size:12.5px;font-weight:700;
+padding-left:7px;line-height:22px;border-radius:4px;white-space:nowrap}
+.fbar.plan .ff{background:#0f6e56;color:#fff}
+.fnote{font-size:12.5px;color:#3a4a57;margin:6px 0 0}
+.ffoot{font-size:11px;color:var(--faint);border-top:1px solid var(--rule);padding-top:6px;margin:10px 0 0;line-height:1.45}
+.fcard2{display:flex;border:1px solid var(--rule);border-radius:8px;margin:0 0 7px;overflow:hidden;background:#fff}
+.fcard2 .fr{display:block;width:34px;background:#13202b;color:#fff;font-weight:800;font-size:15px;text-align:center;padding-top:9px}
+.fcard2 .fbd{display:block;flex:1;padding:8px 11px}
+.fcard2 .fn{display:block;font-size:14.5px;font-weight:700}
+.fcard2 .fk{display:block;font-size:11.5px;color:var(--muted)}
+.fcard2 .fe{display:block;font-size:13px;margin-top:3px;line-height:1.4}
+.fcard2 .fs{display:block;width:150px;border-left:1px solid var(--rule);padding:8px 10px;font-size:11.5px;color:var(--muted);line-height:1.3}
+.fcard2 .fs b{display:block;font-size:17px;color:#0f6e56;font-weight:800}
+.fchip{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:#e1f0e9;
+color:#0f6e56;padding:1px 6px;border-radius:3px;margin-left:7px;vertical-align:2px}
+.ftwo{display:flex;gap:14px;margin-top:4px} .ftwo>div{flex:1}
+.ftwo ul,.fnext ol{margin:4px 0 0;padding-left:18px;font-size:13px}
+.ftwo li,.fnext li{margin:0 0 3px}
+.fnext{background:#f2f5f8;border-left:5px solid #0f6e56;border-radius:0 8px 8px 0;padding:10px 14px;margin-top:12px}
+.fnext .fnt{display:block;font-weight:700;font-size:13.5px}
+.pb{page-break-before:always;break-before:page;height:0}
+.detail-head{background:#13202b;color:#fff;border-radius:12px;padding:16px 22px;margin-bottom:16px}
+.detail-head .dh-org{font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;margin:0 0 4px;color:#fff}
 @media print{
   @page{margin:12mm}
   html,body{background:#fff}
   body{margin:0;max-width:100%;padding:0;font-size:11.5pt}
   section,.doc-head,.co,.fcard{box-shadow:none}
   section{page-break-inside:auto;break-inside:auto}
-  .outlook,.callouts,.co,.implies,.fcard,table,tr,.degrade{page-break-inside:avoid;break-inside:avoid}
+  .outlook,.callouts,.co,.implies,.fcard,table,tr,.degrade,.ans,.ftile,.fbar,.fcard2,.fnext{page-break-inside:avoid;break-inside:avoid}
   h2,h3{page-break-after:avoid;break-after:avoid}
   footer{page-break-before:avoid}
 }
@@ -135,16 +182,48 @@ margin-top:26px;line-height:1.55}
   h1.org{font-size:25px}
   .callouts{flex-direction:column}
 }
-@media print{.rec-card{break-inside:avoid;page-break-inside:avoid}.appendix{break-before:page;page-break-before:always;font-size:11px;line-height:1.4}.appendix p,.appendix li{font-size:11px;line-height:1.4}.appendix table.sc{font-size:12px;line-height:1.35}.appendix table.sc td{padding:5px 8px}.appendix ul.reads li{font-size:12px;line-height:1.4;margin-bottom:6px}.appendix h3{margin:12px 0 6px}footer{font-size:10px;line-height:1.4}}
 </style></head><body>
 <p style="font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#666;margin:0 0 14px 0"><strong>Sample Assessment / Illustrative.</strong> Organization, funders, peers, and identifying details changed. A real Assessment is built from your organization's own public record.</p>
-<div class="doc-head"><p class="eyebrow">Grant Funding Viability Assessment</p><h1 class="org">Brightline Youth Services</h1><p class="sub">Understand your funding position, the pipeline you need and the next steps to build it.</p></div>
-<table class="meta"><tr><td class="mk">Prepared for</td><td>Brightline Youth Services</td></tr><tr><td class="mk">Prepared by</td><td>Sharke</td></tr><tr><td class="mk">Date</td><td>September 1, 2026</td></tr><tr><td class="mk">Organization</td><td>TX, human services, revenue $2,600,000</td></tr><tr><td class="mk">Evidence level</td><td>High</td></tr></table>
+<section class="front">
+<div class="doc-head fh"><p class="eyebrow">Grant Funding Viability Assessment</p><h1 class="org">Brightline Youth Services</h1><p class="sub">TX  |  Human services  |  Revenue $2.6M  |  Prepared November 29, 2026</p></div>
+<div class="ans a-yes"><span class="aq">Can grants fund your mission?</span><span class="aa">Yes</span><p>Grants carrying about half your funding is about $1.3M a year. At about $50K, the size of your field&#x27;s larger foundation grants, that is about 27 grants a year.</p><p>Only the largest foundation grants in your field reach the size that matters at your scale, so a workable plan blends them with federal and state programs and the largest national funders.</p></div>
+<div class="fsec"><h2>How you compare with organizations like yours</h2><p class="fsub">Your filings measured against about 50 human-services nonprofits in the 1M-3M revenue range.</p><div class="ftiles">
+<div class="ftile warn"><span class="fb">-14% a year</span><span class="fv">Similar organizations: +9% a year</span><span class="fw">Your revenue trend runs below about 98% of them.</span></div>
+<div class="ftile "><span class="fb">130 funders</span><span class="fv">Have backed two or more organizations like yours</span><span class="fw">The support is spread across many funders. No small group dominates.</span></div>
+<div class="ftile "><span class="fb">$20K</span><span class="fv">A typical grant from those funders</span><span class="fw">The middle half runs $10K to $50K. The largest run about $132K.</span></div>
+</div></div>
+<div class="fsec"><h2>How many grants it would take to reach $1.3M a year</h2><p class="fsub">Your goal here is grants carrying about half your funding. The goal divided by the grant size, rounded up. Planning math, not odds.</p><div class="fbars">
+<div class="fbar"><span class="fl"><b>$20K</b> a typical grant</span><span class="ft"><span class="ff" style="width:100%">66 grants a year</span></span></div>
+<div class="fbar plan"><span class="fl"><b>$50K</b> a larger grant</span><span class="ft"><span class="ff" style="width:41%">27 grants a year  (your plan)</span></span></div>
+<div class="fbar"><span class="fl"><b>$132K</b> the largest typical grant</span><span class="ft"><span class="ff" style="width:15%">10 grants a year</span></span></div>
+</div>
+<p class="fnote">At about 5 applications for each grant won, the plan means about 135 applications a year across about 74 funder relationships.</p>
+</div>
+<p class="ffoot">Comparisons use your public filings and a sample of your field; a measure is left out where fewer than 12 peers are usable. Grant sizes describe the visible institutional grant record for your field, which misses many small funders. Planning math, not odds. Funders decide awards.</p>
+</section>
+<div class="pb"></div><section class="front">
+<div class="fsec"><h2>The first funders worth pursuing</h2>
+<p class="fsub">Each has already made a grant to an organization like yours. Verify this year's cycle and priorities before staff time goes in.</p>
+<div class="fcard2"><span class="fr">1</span><span class="fbd"><span class="fn">Kestrel Foundation<span class="fchip">Verify first</span></span><span class="fk">Private foundation, in TX  |  Open application</span><span class="fe">Backed Riverside Shelter Alliance, another TX human services nonprofit, with about $580,000 (most recent 2023).</span></span><span class="fs"><b>$290,000</b>its typical grant to organizations like yours</span></div>
+<div class="fcard2"><span class="fr">2</span><span class="fbd"><span class="fn">Cascade Foundation<span class="fchip">Verify first</span></span><span class="fk">Private foundation  |  Open application</span><span class="fe">Backed Northgate Family Services, another TX human services nonprofit, with about $500,000 (most recent 2024).</span></span><span class="fs"><b>$500,000</b>its typical grant to organizations like yours</span></div>
+<div class="fcard2"><span class="fr">3</span><span class="fbd"><span class="fn">The Hollis Foundation<span class="fchip">Verify first</span></span><span class="fk">Private foundation, in TX  |  Open application</span><span class="fe">Backed Northgate Family Services, another TX human services nonprofit, with about $250,000 (most recent 2023).</span></span><span class="fs"><b>$250,000</b>its typical grant to organizations like yours</span></div>
+<div class="fcard2"><span class="fr">4</span><span class="fbd"><span class="fn">Meridian Charitable Foundation<span class="fchip">Verify first</span></span><span class="fk">Private foundation, in TX  |  Open application</span><span class="fe">Already a funder of yours, with about $240,000 (most recent 2023).</span></span><span class="fs"><b>$80,000</b>its typical grant to organizations like yours</span></div>
+<div class="fcard2"><span class="fr">5</span><span class="fbd"><span class="fn">Aldergate Fund<span class="fchip">Verify first</span></span><span class="fk">Private foundation, in TX  |  Open application</span><span class="fe">Backed Northgate Family Services, another TX human services nonprofit, with about $200,000 (most recent 2022).</span></span><span class="fs"><b>$200,000</b>its typical grant to organizations like yours</span></div>
+</div>
+<div class="ftwo"><div><h2>What this Assessment cannot tell you</h2><ul><li>Whether each funder is giving this year</li><li>Whether your mission fits its current priorities</li><li>Whether its cycle is open now</li></ul><p class="fsub" style="margin-top:4px">That is the next step, before an application is written.</p></div>
+<div><h2>Where the larger amounts come from</h2><ul><li><b>Federal funding:</b> the Administration for Children and Families, HHS, and related programs that fund work in human services.</li><li><b>State funding:</b> Texas state agencies and grant programs aligned with your work.</li><li><b>National foundations:</b> Health, human services, family, and independent foundations that give nationally.</li></ul></div>
+</div>
+<div class="fnext"><span class="fnt">What to do next</span><ol><li>Confirm your grant goal and the applications already underway.</li><li>Verify the 5 funders above: this year&#x27;s cycle, priorities and fit.</li><li>Set the application plan around grant sizes that exist: about 27 grants a year at $50K, blended with federal and state programs.</li></ol></div>
+<p class="ffoot">Funder names are leads to verify, not vetted matches. Amounts are each funder&#x27;s own reported giving. Funders decide awards. Not tax advice. The pages that follow show the full record behind every number above.</p>
+</section>
+<div class="pb"></div>
+<div class="detail-head"><p class="eyebrow">The full Assessment</p><p class="dh-org">Brightline Youth Services</p><p class="sub">The record behind every number on the first two pages.</p></div>
+<table class="meta"><tr><td class="mk">Prepared for</td><td>Brightline Youth Services</td></tr><tr><td class="mk">Prepared by</td><td>Sharke</td></tr><tr><td class="mk">Date</td><td>November 29, 2026</td></tr><tr><td class="mk">Organization</td><td>TX, human services, revenue $2,600,000</td></tr><tr><td class="mk">Evidence level</td><td>High</td></tr></table>
 <p class="cover-scope">Public-record funding and pipeline read. Not a financial-health verdict, win prediction, or tax advice.</p>
 <section class="exec"><h2>1. The Decision</h2>
-<div class="outlook o-stable"><span class="ol-level">Your starting point</span><span class="ol-line"><strong>Funding trend:</strong> Revenue fell about 14% a year in the reviewed filings, while similar organizations grew about 9%.<br><strong>Time to act:</strong> The filings show about 40 months of unrestricted runway.<br><strong>Funding options:</strong> Many funders support similar organizations, but typical foundation grants are too small to carry this plan alone.<br><strong>Next step:</strong> Confirm your funding goal and current pipeline, then check larger foundation and public funding opportunities.</span></div>
+<div class="outlook o-stable"><span class="ol-level">Your position: Pressured but Well-Supported</span><span class="ol-line"><strong>In plain terms:</strong> You are losing ground: revenue falling about 14% a year, while the field runs about +9%.<br><strong>The funder market:</strong> The visible institutional grant dollars in your field are spread broadly across many funders, so diversification is a numbers game you can actually play.<br><strong>The call:</strong> Rebuild the revenue trend deliberately: the visible funder market is broad enough to support it, so build the pipeline against the named funders below before the slide compounds.</span></div>
 <div class="callouts"><div class="co co-building"><span class="co-n">55</span><span class="co-l">Funding Viability Index, out of 100</span></div><div class="co co-strong"><span class="co-n">130</span><span class="co-l">funders have backed two or more organizations like yours</span></div><div class="co co-neutral"><span class="co-n">40</span><span class="co-l">months of unrestricted runway</span></div></div>
-<p class="lead-in">Section 4 tests the $1.3M annual grant goal against award sizes. A four-win plan would need awards averaging $325K, above this field's larger foundation grants. Section 3 provides leads to check for a funding mix that can support the goal.</p>
+<p class="lead-in">Section 3 has a shortlist to start with, each shown with a real grant it made to an organization like yours.</p>
 <div class="implies"><span class="imp-k">What determined the Funding Viability Index</span><p>In your favor, holding the Index up: reserve runway, public support breadth and spending sustainability. Working against you, pulling it down: funding trajectory, grant pipeline and funder pipeline.</p></div>
 <div class="implies"><span class="imp-k">The grant path at your scale</span><p>Most foundation grants in your field fall below the size a meaningful grant needs at your scale; only the largest reach it. A foundation-only pipeline would take an impractical number of small grants, so the realistic path blends the larger foundations with other ecosystems: federal programs (the Administration for Children and Families and HHS) and the largest national funders carry the grants your field&#x27;s foundations cannot.</p></div>
 <p class="note">Confidence on this page: High. The page-1 read is only as strong as its weakest input, so it is gated to that level; every market line is scoped to the visible institutional grant record, and the position read is your own filing measured against organizations like you.</p>
@@ -159,13 +238,13 @@ margin-top:26px;line-height:1.55}
 <tr><td class="ml">Funding trajectory</td><td class="mb"><span class="band b-exposed">Exposed</span></td><td>Total revenue is trending down, about -14% a year across 2020 to 2023<br><span class="mpeer">In the bottom 2% of human-services nonprofits in the 1M-3M revenue range on this measure (sample of 50).</span></td></tr>
 <tr><td class="ml">Public support breadth</td><td class="mb"><span class="band b-strong">Strong</span></td><td>Public-support test at 100%, 66 points above the 33% threshold<br><span class="mpeer">Stronger than 65% of human-services nonprofits in the 1M-3M revenue range (sample of 49).</span></td></tr>
 <tr><td class="ml">Spending sustainability</td><td class="mb"><span class="band b-strong">Strong</span></td><td>Spending is within revenue; reserves are not being drawn down</td></tr>
-<tr><td class="ml">Grant pipeline</td><td class="mb"><span class="band b-exposed">Exposed</span></td><td>Model assumption: 2 grants against a 20-application scenario</td></tr>
-<tr><td class="ml">Funder pipeline</td><td class="mb"><span class="band b-exposed">Exposed</span></td><td>Model assumption: 3 relationships against an 11-relationship scenario</td></tr>
+<tr><td class="ml">Grant pipeline</td><td class="mb"><span class="band b-exposed">Exposed</span></td><td>about 2 of 135 grants toward a viable pipeline</td></tr>
+<tr><td class="ml">Funder pipeline</td><td class="mb"><span class="band b-exposed">Exposed</span></td><td>about 3 of 74 funder relationships toward a viable pipeline</td></tr>
 </table>
-<h3>The assumptions behind the pipeline measures</h3>
-<p>The pipeline measures above use an illustrative four-win scenario. They do not establish that those wins can fund the goal. The starting counts below are assumptions to replace with your actual pipeline; Section 4 tests the award sizes the scenario would require.</p>
-<table class="sc"><tr><th>Pipeline measure</th><th class="num">Four-win scenario</th><th class="num">Assumed starting point</th></tr><tr><td class="m">Grant Pipeline Size (grants in your pipeline a year)</td><td class="num">about 20</td><td class="num">about 2</td></tr><tr><td class="m">Funder Pipeline Size (funder relationships)</td><td class="num">about 11</td><td class="num">about 3</td></tr></table>
-<p class="note">The model never plans fewer than four awards, and no single award above 20% of revenue. Four is a floor, not evidence that four awards of the required size are available. The model assumes five applications per win, producing <strong>20 applications</strong>, and a relationship count equal to 55% of applications, producing <strong>11 relationships</strong>. These are planning assumptions, not measured success rates or a confirmed funding plan.</p>
+<h3>The pipeline behind that number</h3>
+<p>A viable pipeline keeps enough grant applications moving to win about half your funding in grants, spread across a set of cultivated funder relationships, because most applications do not convert and over half of grant funding does not renew:</p>
+<table class="sc"><tr><th>Pipeline measure</th><th class="num">A viable target</th><th class="num">A typical starting point</th></tr><tr><td class="m">Grant Pipeline Size (grants in your pipeline a year)</td><td class="num">about 135</td><td class="num">about 2</td></tr><tr><td class="m">Funder Pipeline Size (funder relationships)</td><td class="num">about 74</td><td class="num">about 3</td></tr></table>
+<p class="note">Foundation grants at the larger end of your field run about $50K, so carrying about half your funding takes roughly 27 wins a year. At about 5 applications per win (the rate for an organization with a developing track record), that means keeping about <strong>135 grants moving</strong> in your pipeline, spread across about <strong>74 funder relationships</strong> (roughly 55% of the applications, since some funders back more than one). With about 2 grants and 3 funders on the radar today, most of that pipeline is still ahead; building it is what the next funding cycle is for. Sharing what you actually have in flight turns this from a typical baseline into your numbers.</p>
 </section>
 <section><h2>2. The Funder Market for Organizations Like You</h2>
 <p class="lead-in">This reads the funder market for human-services nonprofits in the 1M-3M revenue range as the public grant record shows it -- the field your grant pipeline would be built against.</p>
@@ -176,11 +255,11 @@ margin-top:26px;line-height:1.55}
 <p class="note">Every line in this section is scoped to the visible institutional grant dollars in the public record. The public record over-captures large grants and misses the small-funder and individual-gift tail, so a broad read is conservative and a concentrated read is the one to corroborate.</p></section>
 <section class="funders-sec"><h2>3. A Funder Shortlist to Verify</h2>
 <p class="lead-in">We found about 130 funders that have backed two or more organizations like yours in the public grant record -- the size of the field worth working. Below is a shortlist of 5 to start with, each shown with a real grant it made to an organization like yours. This is a starting shortlist to verify, not a vetted match list: the public record shows each one funds organizations in your field and accepts applications, but it cannot tell you they fit your mission or that they are giving right now. Confirming which actually fit, and which are giving today, is the work that comes next.</p>
-<div class="fcard"><div class="fc-h"><span class="fc-name">Kestrel Foundation</span><span class="fc-tag">National foundations, Open application</span></div><p class="fc-status">Verify first</p><p class="fc-proof">Backed Riverside Shelter Alliance, another TX human services nonprofit, with about $580,000 (most recent 2023). Has backed 1 organization like yours; typical grant about $290,000, in line with the roughly $330,000 grant your pipeline needs.</p></div>
-<div class="fcard"><div class="fc-h"><span class="fc-name">Cascade Foundation</span><span class="fc-tag">National foundations, Open application</span></div><p class="fc-status">Verify first</p><p class="fc-proof">Backed Northgate Family Services, another TX human services nonprofit, with about $500,000 (most recent 2024). Has backed 1 organization like yours; typical grant about $500,000, in line with the roughly $330,000 grant your pipeline needs.</p></div>
-<div class="fcard"><div class="fc-h"><span class="fc-name">The Hollis Foundation</span><span class="fc-tag">National foundations, Open application</span></div><p class="fc-status">Verify first</p><p class="fc-proof">Backed Northgate Family Services, another TX human services nonprofit, with about $250,000 (most recent 2023). Has backed 1 organization like yours; typical grant about $250,000, in line with the roughly $330,000 grant your pipeline needs.</p></div>
-<div class="fcard"><div class="fc-h"><span class="fc-name">Aldergate Fund</span><span class="fc-tag">National foundations, Open application</span></div><p class="fc-status">Verify first</p><p class="fc-proof">Backed Northgate Family Services, another TX human services nonprofit, with about $200,000 (most recent 2022). Has backed 1 organization like yours; typical grant about $200,000, in line with the roughly $330,000 grant your pipeline needs.</p></div>
-<div class="fcard"><div class="fc-h"><span class="fc-name">Meridian Charitable Foundation</span><span class="fc-tag">National foundations, Open application</span></div><p class="fc-status">Verify first</p><p class="fc-proof">Already a funder of yours, with about $240,000 (most recent 2023). Has backed 1 organization like yours; typical grant about $80,000, smaller than the roughly $330,000 grant your pipeline needs, so it reads as a fill-in rather than a lead.</p></div>
+<div class="fcard"><div class="fc-h"><span class="fc-name">Kestrel Foundation</span><span class="fc-tag">National foundations, Open application</span></div><p class="fc-status">Verify first</p><p class="fc-proof">Backed Riverside Shelter Alliance, another TX human services nonprofit, with about $580,000 (most recent 2023). Has backed 1 organization like yours; typical grant about $290,000, larger than the roughly $48,000 grant your pipeline needs, so it could anchor the pipeline if you are a fit at that size.</p></div>
+<div class="fcard"><div class="fc-h"><span class="fc-name">Cascade Foundation</span><span class="fc-tag">National foundations, Open application</span></div><p class="fc-status">Verify first</p><p class="fc-proof">Backed Northgate Family Services, another TX human services nonprofit, with about $500,000 (most recent 2024). Has backed 1 organization like yours; typical grant about $500,000, larger than the roughly $48,000 grant your pipeline needs, so it could anchor the pipeline if you are a fit at that size.</p></div>
+<div class="fcard"><div class="fc-h"><span class="fc-name">The Hollis Foundation</span><span class="fc-tag">National foundations, Open application</span></div><p class="fc-status">Verify first</p><p class="fc-proof">Backed Northgate Family Services, another TX human services nonprofit, with about $250,000 (most recent 2023). Has backed 1 organization like yours; typical grant about $250,000, larger than the roughly $48,000 grant your pipeline needs, so it could anchor the pipeline if you are a fit at that size.</p></div>
+<div class="fcard"><div class="fc-h"><span class="fc-name">Meridian Charitable Foundation</span><span class="fc-tag">National foundations, Open application</span></div><p class="fc-status">Verify first</p><p class="fc-proof">Already a funder of yours, with about $240,000 (most recent 2023). Has backed 1 organization like yours; typical grant about $80,000, in line with the roughly $48,000 grant your pipeline needs.</p></div>
+<div class="fcard"><div class="fc-h"><span class="fc-name">Aldergate Fund</span><span class="fc-tag">National foundations, Open application</span></div><p class="fc-status">Verify first</p><p class="fc-proof">Backed Northgate Family Services, another TX human services nonprofit, with about $200,000 (most recent 2022). Has backed 1 organization like yours; typical grant about $200,000, larger than the roughly $48,000 grant your pipeline needs, so it could anchor the pipeline if you are a fit at that size.</p></div>
 <h3>What This Shortlist Cannot Tell You</h3>
 <p>Each card above carries a verification status -- Verify first, Verify but size-fit unclear, Cultivate before applying, Hold until live cycle is confirmed, or Public-record lead only -- and one the public record cannot assign on its own: Remove if live evidence does not hold. This is a starting shortlist to verify, not a vetted match list. The public record cannot tell you:</p><ul class="reads">
 <li>whether these funders are giving this year, not just historically</li>
@@ -195,23 +274,23 @@ margin-top:26px;line-height:1.55}
 <li><strong>National foundations:</strong> Health, human services, family, and independent foundations that give nationally.</li>
 <li><strong>State funding:</strong> Texas state agencies and grant programs aligned with your work.</li>
 <li><strong>Federal funding:</strong> the Administration for Children and Families, HHS, and related programs that fund work in human services.</li>
-<li><strong>Community foundations:</strong> Regional funders aligned with your work. In Texas, the public grant record shows 5 community foundations that fund organizations like yours, including Lone Star Community Foundation.</li>
+<li><strong>Community foundations:</strong> Regional funders aligned with your work. In Texas, the public grant record shows 5 community foundations that fund organizations like yours, including Larkspur Area Foundation, Lone Star Community Foundation.</li>
 <li><strong>Corporate giving:</strong> Corporate foundations and employee-giving programs. This read does not measure corporate giving, so treat it as a channel to check rather than a finding here.</li>
 <li><strong>Strategic relationships:</strong> Peer organizations, coalitions, and networks that open doors to invite-only funding, the opportunities that never appear in a public database.</li>
 </ul>
 </section>
 <section class="pipeline-sec"><h2>4. The Pipeline It Would Take</h2>
-<p>If grants are to carry half of your $2.6M in funding, the annual grant goal is $1.3M. Four wins would require awards averaging $325K each. That average is 12.5% of revenue, below the model's 20% limit for any single award, but above the $50K to $132K range of larger foundation grants in this example. Passing the concentration test does not establish that suitable awards of that size exist.</p>
-<h3>What the four-win scenario assumes</h3><table class="planmodel"><tr><th>Assumption</th><th>What it means</th></tr>
+<p>If grants are to carry about half of your roughly $2.6M in funding, the annual grant target is about $1.3M. Kept below the level where any single grant carries too much of the budget, that points to a handful of larger, repeatable grants a year, with the application and funder pipeline that feeds them running several times larger, because not every application converts and not every grant renews.</p>
+<table class="planmodel"><tr><th>Target</th><th>What it means</th></tr>
 <tr><td class="pm-t">About $1.3M a year from grants</td><td>Grants carrying about half of current funding</td></tr>
-<tr><td class="pm-t">4 awards averaging $325K</td><td>Required to reach $1.3M with four wins. Awards of this size still need to be identified and checked.</td></tr>
-<tr><td class="pm-t">About 20 applications a year</td><td>Assumes 5 applications per win; not an observed success rate</td></tr>
-<tr><td class="pm-t">About 5 applications a quarter</td><td>A planning cadence, not a prediction</td></tr>
-<tr><td class="pm-t">About 11 funder relationships in cultivation</td><td>Assumes relationships equal 55% of applications; actual overlap depends on the funders</td></tr>
+<tr><td class="pm-t">About 27 grants won a year</td><td>Sized to your field&#x27;s larger foundation grants, about $50K each</td></tr>
+<tr><td class="pm-t">About 135 applications a year</td><td>At roughly 5 applications per win (a developing track record)</td></tr>
+<tr><td class="pm-t">About 34 applications a quarter</td><td>A planning cadence, not a prediction</td></tr>
+<tr><td class="pm-t">About 74 funder relationships in cultivation</td><td>About 55% of the grant pipeline, since some funders support more than one application</td></tr>
 </table>
-<p class="note">The 20 applications and 11 relationships above are conditional on the four-win scenario. They are not evidence that the $1.3M goal is covered. Set the working targets after checking award amounts, fit, timing and the applications already underway.</p>
-<h3>What this field's award sizes would require</h3><table class="planmodel"><tr><th>Average award assumed</th><th>Awards to reach $1.3M</th><th>Applications at 5 per win</th></tr><tr><td>$20K (typical)</td><td>65</td><td>325</td></tr><tr><td>$50K (larger)</td><td>26</td><td>130</td></tr><tr><td>$132K (larger)</td><td>10</td><td>50</td></tr></table><p class="note">Awards equal the annual goal divided by the assumed award size, rounded up. Application counts use the same five-per-win assumption to show workload, not predict outcomes. These scenarios assume awards can support the same year's goal.</p><h3>The decision: check a larger-award funding mix</h3>
-<p>At this field's larger foundation award sizes, the goal would require about 10 to 26 wins. Check larger foundation and public funding opportunities before adopting the four-win plan. Then set the application workload around a supported mix of award sizes, available cycles and existing commitments.</p>
+<p class="note">These are planning assumptions using typical grant-seeking odds, not a prediction of awards. The real pipeline is shaped by which funders have a documented fit for you right now -- the verification step that turns this plan into a pipeline.</p>
+<h3>Foundation grants alone, or other ecosystems?</h3>
+<p>Can foundation grants carry that on their own? A meaningful grant for an organization your size is about $78K to $392K -- 3% to 15% of your funding, large enough to matter without any one grant dominating. Foundation grants in your field typically run about $20K ($10K to $50K for the middle half), reaching about $132K at the top.</p>
 <p class="note">The "grant path at your scale" takeaway up top is the verdict these grant sizes point to.</p>
 </section>
 <section><h2>5. Where You Stand</h2>
@@ -247,8 +326,11 @@ margin-top:26px;line-height:1.55}
 </ul>
 <h3>Recommendations</h3>
 <div class="rec-card"><p class="rec-h"><span class="rec-n">1</span>Build the funder pipeline ahead of need</p><p class="rec-row"><span class="rk">Why it matters</span>Most applications do not convert and over half of grant funding does not renew, so a viable pipeline cultivates several times more funder relationships than the grants it wins.</p><p class="rec-row"><span class="rk">First action</span>Open conversations with the open-application funders in the shortlist that already back organizations like yours, then add relationships toward the funder-pipeline target in the Pipeline Funding Viability Assessment.</p><p class="rec-row"><span class="rk">Expected outcome</span>A warm, growing pipeline of funders who know you before the application window opens.</p></div>
-<div class="rec-card"><p class="rec-h"><span class="rec-n">2</span>Manage the grant pipeline to a number</p><p class="rec-row"><span class="rk">Why it matters</span>The number of wins needed depends on award size. Four wins support this goal only if they average $325K.</p><p class="rec-row"><span class="rk">First action</span>Use Section 4 to test the award mix, confirm suitable opportunities, and assign one person to maintain the resulting application plan.</p><p class="rec-row"><span class="rk">Expected outcome</span>A predictable funding pipeline leadership can watch tracking against the next cycle.</p></div>
-<h3>From Assessment to a working pipeline</h3><p>First, confirm your funding goal, the applications already underway and your existing funder relationships. Sharke then checks current fit and availability so the pipeline focuses on opportunities worth pursuing.</p><p><strong>With Grant Office:</strong> in the first week, we identify three to five funders worth pursuing, explain why they fit and show the supporting evidence.</p><p><strong>With a sponsored cohort:</strong> the initial brief arrives within 10 business days of the agreed start. Your proposal names the first quarter covered and its pipeline delivery date. Each quarter's pipeline arrives during the month before that quarter starts.</p><p class="workcta">Your Assessment establishes the starting plan. Your selected service sets the delivery schedule.</p><div class="pitch"><span class="pitch-k">How Sharke helps</span><p>Sharke helps nonprofit leaders continuously strengthen the future funding behind their mission: verifying today&#x27;s funding path, identifying where it is vulnerable, and surfacing the verified grants and funders that make the organization less dependent on any single source over time, so the funding behind your mission is not dependent on hope.</p></div></section>
+<div class="rec-card"><p class="rec-h"><span class="rec-n">2</span>Manage the grant pipeline to a number</p><p class="rec-row"><span class="rk">Why it matters</span>A grant target sized to about half your funding points to a handful of repeatable wins a year, fed by a planned application cadence.</p><p class="rec-row"><span class="rk">First action</span>Adopt the planning model in Section 4 as a working plan, owned by one person, and track applications against the quarterly cadence.</p><p class="rec-row"><span class="rk">Expected outcome</span>A predictable funding pipeline leadership can watch tracking against the next cycle.</p></div>
+<h3>The First Verified Work Order</h3>
+<p>The next move is not to build the whole pipeline at once. It is to turn this review into the first verified work order: the first 3 to 5 funders checked for live fit, current cycle behavior, relationship requirements, and pursue / cultivate / remove decisions. Within one week, Sharke returns the first readout and surfaces better-fit opportunities where the public-record shortlist does not hold.</p>
+<p class="workcta">Verify the first 3 to 5 funders: pursue / cultivate / remove decisions returned in the first one-week readout.</p>
+<div class="pitch"><span class="pitch-k">How Sharke helps</span><p>Sharke helps nonprofit leaders continuously strengthen the future funding behind their mission: verifying today&#x27;s funding path, identifying where it is vulnerable, and surfacing the verified grants and funders that make the organization less dependent on any single source over time, so the funding behind your mission is not dependent on hope.</p></div></section>
 <section class="appendix"><h2>Appendix: The Full Record</h2>
 <p class="lead-in">The body of this review is the synthesis. This appendix shows the underlying calculations in full, for the board members and finance staff who want to see the work.</p>
 <h3>Your own record (from your IRS Form 990)</h3><table class="sc">
