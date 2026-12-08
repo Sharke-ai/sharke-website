@@ -109,6 +109,13 @@ const CS = "cs_live_a1b2c3d4e5";
   const b = await r.json();
   check("$0 Assessment: no credit, sale proceeds", r.status === 200 && b.creditApplied === false && !created(calls).body.includes("GFVA_CREDIT"), JSON.stringify(b));
 }
+// 8b. D340: a $39 TechSoup credit is for the grant team only, never the grant office.
+{
+  const calls = mockStripe({ searchResult: [], amountTotal: 3900 });
+  const r = await post({ plan: "dfy", tier: "half", credit_session: CS });
+  const b = await r.json();
+  check("$39 Assessment on the grant office: no credit, sale proceeds", r.status === 200 && b.creditApplied === false && !created(calls).body.includes("GFVA_CREDIT"), JSON.stringify(b));
+}
 // 9. Only the Assessment checkout accepts promotion codes.
 for (const body of [{ plan: "gfvc" }, { plan: "self_serve", tier: "under_1m" }, { plan: "dfy", tier: "half" }]) {
   const calls = mockStripe();

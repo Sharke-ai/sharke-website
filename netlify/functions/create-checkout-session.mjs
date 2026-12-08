@@ -154,6 +154,9 @@ export default async (req) => {
       if (look.ok) {
         const paid = await look.json();
         CREDIT_COUPON = CREDIT_COUPONS[paid.amount_total] || "";
+        // D340: the TechSoup member's credit is toward the grant team only (the grant office is
+        // not offered on TechSoup), so a $39 Assessment credits plan self_serve and nothing else.
+        if (paid.amount_total === 3900 && plan !== "self_serve") CREDIT_COUPON = "";
         creditApplied = paid.payment_status === "paid" &&
                         paid.mode === "payment" &&
                         paid.metadata &&
