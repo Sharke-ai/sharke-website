@@ -17,7 +17,7 @@ const check = (name, ok, detail = "") => {
 };
 
 // Mock Stripe. searchResult: array of prior subscriptions for the credit search, or "error".
-function mockStripe({ searchResult = [], assessmentPaid = true } = {}) {
+function mockStripe({ searchResult = [], assessmentPaid = true, amountTotal = 7900 } = {}) {
   const calls = [];
   globalThis.fetch = async (url, init = {}) => {
     calls.push({ url: String(url), method: init.method || "GET", body: init.body || "" });
@@ -28,8 +28,8 @@ function mockStripe({ searchResult = [], assessmentPaid = true } = {}) {
     }
     if (u.startsWith("https://api.stripe.com/v1/checkout/sessions/")) {
       return json(assessmentPaid
-        ? { payment_status: "paid", mode: "payment", metadata: { plan: "gfvc" } }
-        : { payment_status: "unpaid", mode: "payment", metadata: { plan: "gfvc" } });
+        ? { payment_status: "paid", mode: "payment", amount_total: amountTotal, metadata: { plan: "gfvc" } }
+        : { payment_status: "unpaid", mode: "payment", amount_total: amountTotal, metadata: { plan: "gfvc" } });
     }
     if (u === "https://api.stripe.com/v1/checkout/sessions" && init.method === "POST") {
       return json({ id: "cs_test_new", client_secret: "secret_x" });
@@ -91,6 +91,30 @@ const CS = "cs_live_a1b2c3d4e5";
   const r = await post({ plan: "self_serve", tier: "under_1m", credit_session: CS });
   const b = await r.json();
   check("unpaid Assessment: no credit, no search", b.creditApplied === false && !calls.some((x) => x.url.includes("/subscriptions/search")), JSON.stringify(b));
+}
+
+// 7. D493: a TechSoup member's $39 Assessment credits $39, not $79.
+{
+  const calls = mockStripe({ searchResult: [], amountTotal: 3900 });
+  const r = await post({ plan: "self_serve", tier: "under_1m", credit_session: CS });
+  const b = await r.json();
+  const c = created(calls);
+  check("$39 Assessment: creditApplied true", b.creditApplied === true, JSON.stringify(b));
+  check("$39 Assessment: GFVA_CREDIT_39 sent, not _79", !!c && c.body.includes("discounts%5B0%5D%5Bcoupon%5D=GFVA_CREDIT_39") && !c.body.includes("GFVA_CREDIT_79"), c && c.body);
+}
+// 8. An amount with no coupon (a 100%-off code) earns no credit; the sale still goes through.
+{
+  const calls = mockStripe({ searchResult: [], amountTotal: 0 });
+  const r = await post({ plan: "self_serve", tier: "under_1m", credit_session: CS });
+  const b = await r.json();
+  check("$0 Assessment: no credit, sale proceeds", r.status === 200 && b.creditApplied === false && !created(calls).body.includes("GFVA_CREDIT"), JSON.stringify(b));
+}
+// 9. Only the Assessment checkout accepts promotion codes.
+for (const body of [{ plan: "gfvc" }, { plan: "self_serve", tier: "under_1m" }, { plan: "dfy", tier: "half" }]) {
+  const calls = mockStripe();
+  await post(body);
+  const has = created(calls).body.includes("allow_promotion_codes=true");
+  check(`plan=${body.plan}: promotion codes ${body.plan === "gfvc" ? "on" : "off"}`, has === (body.plan === "gfvc"), created(calls).body);
 }
 
 console.log(failures ? `\n${failures} FAILED` : "\nALL PASS");

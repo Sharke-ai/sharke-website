@@ -4,3 +4,4 @@
 .claude/
 # Dependencies (analytics function)
 node_modules/
+tests/techsoup_codes_*.csv

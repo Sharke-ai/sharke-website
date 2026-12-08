@@ -138,7 +138,11 @@ export default async (req) => {
   // credited twice if a buyer subscribed, canceled and subscribed again. Closed by the
   // R8 single-use search below, which reads the credit_session stamped on every
   // credited subscription.
-  const CREDIT_COUPON = "GFVA_CREDIT_79";
+  // D493 (2026-12-03): a TechSoup member pays $39 for the same Assessment, and D340 credits
+  // what the member PAID. So the coupon is chosen by the paid session's amount_total, and an
+  // amount with no coupon here (a 100%-off code, a hand-made price) earns no credit.
+  const CREDIT_COUPONS = { 7900: "GFVA_CREDIT_79", 3900: "GFVA_CREDIT_39" };
+  let CREDIT_COUPON = "";
   let creditApplied = false;
   const creditSession = typeof body.credit_session === "string" ? body.credit_session.trim() : "";
   if (creditSession && plan !== "gfvc" && /^cs_(live|test)_[A-Za-z0-9]+$/.test(creditSession)) {
@@ -149,10 +153,12 @@ export default async (req) => {
       );
       if (look.ok) {
         const paid = await look.json();
+        CREDIT_COUPON = CREDIT_COUPONS[paid.amount_total] || "";
         creditApplied = paid.payment_status === "paid" &&
                         paid.mode === "payment" &&
                         paid.metadata &&
-                        paid.metadata.plan === "gfvc";
+                        paid.metadata.plan === "gfvc" &&
+                        CREDIT_COUPON !== "";
       }
       // R8 2026-10-20: one Assessment credits one subscription, ever. Every credited
       // subscription carries metadata.credit_session (stamped below), so a search for it
@@ -197,6 +203,9 @@ export default async (req) => {
     params.append("line_items[0][price_data][currency]", "usd");
     params.append("line_items[0][price_data][unit_amount]", "7900");
     params.append("line_items[0][price_data][product_data][name]", "Grant Funding Viability Assessment");
+    // D493: a TechSoup member enters the code TechSoup gave them and pays $39. Only the
+    // Assessment accepts codes; the subscriptions keep their one verified credit path.
+    params.append("allow_promotion_codes", "true");
   } else if (isDfy) {
     // Inline monthly price for the done-for-you grant office, by selected tier
     params.append("line_items[0][price_data][currency]", "usd");
