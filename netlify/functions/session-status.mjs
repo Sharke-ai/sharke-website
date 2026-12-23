@@ -32,6 +32,24 @@ export default async (req) => {
   }
 
   const sessionId = body && typeof body.session_id === "string" ? body.session_id : "";
+  // HO-032 sponsored seats: a member who took a sponsor's seat has no Stripe session. Its
+  // session id is SEAT_ plus 24 characters, checked against Xano instead of Stripe, and
+  // answered in the same minimal shape as a paid Assessment. Fails closed like the rest.
+  if (/^SEAT_[A-Za-z0-9]{20,40}$/.test(sessionId)) {
+    try {
+      const r = await fetch(
+        "https://xstb-yctn-kvma.n7d.xano.io/api:TCdxZ6gE/seats/intake_check?session_id=" + encodeURIComponent(sessionId)
+      );
+      const j = await r.json();
+      const out = j && j.paid === true
+        ? { paid: true, email: String(j.email || ""), name: String(j.name || "") }
+        : { paid: false };
+      return new Response(JSON.stringify(out), { status: 200, headers: { "Content-Type": "application/json" } });
+    } catch (err) {
+      console.error("session-status seat error:", err);
+      return new Response(JSON.stringify({ paid: false }), { status: 200, headers: { "Content-Type": "application/json" } });
+    }
+  }
   // Checkout session ids: cs_live_... / cs_test_... Reject anything else outright.
   if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sessionId)) {
     return new Response(JSON.stringify({ paid: false }), {
