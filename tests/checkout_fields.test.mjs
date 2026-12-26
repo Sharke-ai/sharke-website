@@ -45,7 +45,7 @@ async function mint(body) {
   const res = await handler(new Request("https://sharke.ai/.netlify/functions/create-checkout-session", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
+    body: JSON.stringify({ no_ein: true, ...body }),
   }));
   return { status: res.status, json: await res.json() };
 }

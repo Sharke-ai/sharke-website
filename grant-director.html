@@ -548,6 +548,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;650;700&display=swap" rel="stylesheet">
 <link href="/assets/corporate.css" rel="stylesheet">
 <link rel="stylesheet" href="/assets/offer-video.css">
+<link rel="stylesheet" href="/assets/territory-gate.css">
 </head>
 <body class="landing-page">
 
@@ -644,7 +645,7 @@
             </div>
           </div>
           <p class="ss-tier-help">Choose your annual revenue, as shown on your latest 990. We confirm it at signup. If the filing differs, we show you the evidence and you choose how to proceed.</p>
-          <button id="ss-checkout-btn" class="fork-cta solid" onclick="revealSelfServeCheckout()" disabled>Start the grant team &rarr;</button>
+          <button id="ss-checkout-btn" class="fork-cta solid" onclick="skTerritory.gate('self_serve', revealSelfServeCheckout)" disabled>Start the grant team &rarr;</button>
           <a href="/grant-office" id="ss-office-link" class="fork-cta solid" style="display:none;">See the grant office &rarr;</a>
           <p class="ss-tier-hint" id="ss-tier-hint">Pick your revenue band to continue.</p>
           <div id="ss-checkout-area" class="ss-checkout" style="display:none;">
@@ -761,6 +762,7 @@
   <a class="sc-btn" href="#ss-price-card">Start the grant team</a>
 </div>
 
+<script src="/assets/territory-gate.js"></script>
 <script>
   // Lazy, promise-gated Stripe (pattern from /ed, perf pass 2026-07-15).
   // Nothing Stripe loads on pageview; the script is injected when the offer
@@ -822,7 +824,7 @@
         // down so the next click re-mints at the price now selected.
         if (ssCheckout) {
           try {
-            ssCheckout.then(function (c) { if (c && c.destroy) c.destroy(); });
+            ssCheckout.then(function (c) { if (c && c.destroy) c.destroy(); }, function () {});
           } catch (e) { /* nothing to tear down */ }
           ssCheckout = null;
           var area = document.getElementById('ss-checkout-area');
@@ -834,7 +836,8 @@
     });
   })();
 
-  function revealSelfServeCheckout() {
+  function revealSelfServeCheckout(attempt) {
+    var tier = ssSelectedTier();
     var btn = document.getElementById('ss-checkout-btn');
     var area = document.getElementById('ss-checkout-area');
     var container = document.getElementById('ss-checkout-container');
@@ -849,33 +852,23 @@
       ssCheckout = loadStripe().then(function (stripe) {
         return stripe.initEmbeddedCheckout({
           fetchClientSecret: function () {
-            return fetch('/.netlify/functions/create-checkout-session', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              // COUNTABILITY 2026-08-14, option C. s and v ride the Stripe session
-              // metadata instead of the browser, because the buyer leaves this origin
-              // at payment and sessionStorage does not follow them to app signup.
-              // D340/D493: ?credit=<the paid Assessment's checkout session id> claims its credit.
-              // The function verifies the id against Stripe, so a forged id just pays full price.
-              body: JSON.stringify({ plan: 'self_serve', tier: ssSelectedTier(), s: skFunnel('sk_src'), v: skFunnel('sk_vid'),
-                credit_session: new URLSearchParams(window.location.search).get('credit') || '' })
-            })
-            .then(function (resp) { return resp.json(); })
-            .then(function (data) { if (data.error) throw new Error(data.error); return data.clientSecret; });
+            // Preserve the D340/D493 Assessment credit and funnel attribution after the EIN step.
+            return attempt.session({ tier: tier, s: skFunnel('sk_src'), v: skFunnel('sk_vid'),
+              credit_session: new URLSearchParams(window.location.search).get('credit') || '' });
           }
         });
       });
     }
-    ssCheckout.then(function (checkout) {
+    var current = ssCheckout;
+    current.then(function (checkout) {
+      if (current !== ssCheckout) return;
       loading.style.display = 'none';
       container.style.display = 'block';
       checkout.mount('#ss-checkout-container');
       if (window.skTrackOnce) window.skTrackOnce('checkout_mount');
-    }).catch(function (err) {
+    }).catch(function () {
+      if (current !== ssCheckout) return;
       loading.style.display = 'none';
-      errorDiv.style.display = 'block';
-      errorDiv.querySelector('p').textContent = 'Something went wrong. Please refresh to try again.';
-      console.error('Grant team checkout error:', err);
       // Drop the failed attempt and re-show the buy button so it doubles as
       // the retry path (a fresh click re-runs the whole checkout reveal).
       ssCheckout = null;
@@ -884,6 +877,7 @@
       // The retry button must stay usable: a tier is still selected at this point,
       // so re-enable rather than leaving the buyer with a dead control.
       btn.disabled = !ssSelectedTier();
+      attempt.retry();
     });
   }
 
@@ -899,7 +893,7 @@
         if (entry.isIntersecting && !warmed) {
           warmed = true;
           io.disconnect();
-          loadStripe();
+          loadStripe().catch(function () {});
           fetch('/.netlify/functions/create-checkout-session', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },

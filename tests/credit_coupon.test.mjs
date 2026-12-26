@@ -53,7 +53,7 @@ async function stripeGet(pathname) {
 }
 async function mint(body) {
   const res = await handler(new Request("https://sharke.ai/x", {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ no_ein: true, ...body }),
   }));
   return { status: res.status, json: await res.json() };
 }
