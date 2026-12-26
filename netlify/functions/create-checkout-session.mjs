@@ -1,3 +1,5 @@
+import { territoryCheck } from "./territory-check.mjs";
+
 export default async (req) => {
   // Only allow POST
   if (req.method !== "POST") {
@@ -34,7 +36,7 @@ export default async (req) => {
     });
   }
 
-  const { plan, tier } = body;
+  const { plan, tier } = body ?? {};
 
   // COUNTABILITY 2026-08-14, option C. The funnel labels the page keeps in
   // sessionStorage are stamped into Stripe session metadata so they survive the
@@ -44,8 +46,8 @@ export default async (req) => {
   // an unattributed purchase is worth more than an uncounted one.
   const SOURCE_RE = /^[a-z0-9_-]{1,24}$/;
   const VISITOR_RE = /^[a-z0-9]{1,32}$/;
-  const funnelSrc = typeof body.s === "string" && SOURCE_RE.test(body.s) ? body.s : "";
-  const funnelVid = typeof body.v === "string" && VISITOR_RE.test(body.v) ? body.v : "";
+  const funnelSrc = typeof body?.s === "string" && SOURCE_RE.test(body.s) ? body.s : "";
+  const funnelVid = typeof body?.v === "string" && VISITOR_RE.test(body.v) ? body.v : "";
 
   // grb ($49 Grant Review Brief) retired 2026-07-13; plan=grb now rejects as
   // Invalid plan. session-status.mjs still recognizes historical grb sessions.
@@ -123,6 +125,15 @@ export default async (req) => {
     });
   }
   const ssAmount = ssTier ? SELF_SERVE_TIERS[ssTier] : SELF_SERVE_TIERS.one_to_three_m;
+
+  // ---- HO-032 territory: above $5 million is routed to a call, never to a card form ----
+  const territory = await territoryCheck(body);
+  if (territory.error || territory.route === "call_request") {
+    return new Response(JSON.stringify({ error: territory.error || "TERRITORY_CALL_REQUEST", route: territory.route || null }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
 
   // ---- D121 credit: the $79 Assessment applies to the first subscription month ----
   // Founder 2026-08-20: "We will let the customer apply the $79 spent to their first
@@ -230,6 +241,7 @@ export default async (req) => {
     : `https://app.sharke.ai/signup?session_id={CHECKOUT_SESSION_ID}&plan=${plan}`;
   params.append("return_url", returnUrl);
   params.append("metadata[plan]", plan);
+  if (territory.ein) params.append("metadata[ein]", territory.ein);
   if (funnelSrc) params.append("metadata[src]", funnelSrc);
   if (funnelVid) params.append("metadata[vid]", funnelVid);
   if (isSelfServe && ssTier) {

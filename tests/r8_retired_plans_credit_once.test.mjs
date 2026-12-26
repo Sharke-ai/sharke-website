@@ -38,7 +38,7 @@ function mockStripe({ searchResult = [], assessmentPaid = true, amountTotal = 79
   };
   return calls;
 }
-const post = (body) => handler(new Request("https://sharke.ai/x", { method: "POST", body: JSON.stringify(body) }));
+const post = (body) => handler(new Request("https://sharke.ai/x", { method: "POST", body: JSON.stringify({ no_ein: true, ...body }) }));
 const created = (calls) => calls.find((c) => c.method === "POST" && c.url === "https://api.stripe.com/v1/checkout/sessions");
 
 // 1. Retired plans reject and never reach Stripe.

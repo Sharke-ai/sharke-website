@@ -921,6 +921,7 @@
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;650;700&display=swap" rel="stylesheet">
 <link href="/assets/corporate.css" rel="stylesheet">
+<link rel="stylesheet" href="/assets/territory-gate.css">
 </head>
 <body class="landing-page">
 
@@ -992,10 +993,10 @@
 <div class="ap-step"><span class="ap-num">2</span><p>Tell us your organization: your EIN and one line about what you do. <span class="ap-sub">About five minutes.</span></p></div>
 <div class="ap-step"><span class="ap-num">3</span><p>Within 48 hours your Assessment arrives: your Index, the call, the pipeline math, and the funder shortlist to verify. <span class="ap-sub">Board-ready.</span></p></div>
 </div><div class="checkout-frame" id="checkout-area">
-<div id="checkout-loading" style="text-align:center; padding:36px 0;">
+<div id="checkout-loading" style="display:none; text-align:center; padding:36px 0;">
 <p style="color:#a8a098; font-family:'IBM Plex Mono',monospace; font-size:0.82rem; letter-spacing:0.04em; margin:0;">Loading secure checkout...</p>
 </div>
-<div id="checkout-container" style="min-height:350px;"></div>
+<div id="checkout-container" style="display:none; min-height:350px;"></div>
 <div id="checkout-error" style="display:none; text-align:center; padding:16px 0;">
 <p style="color:var(--red); font-family:'IBM Plex Mono',monospace; font-size:0.82rem; margin:0;"></p>
 </div>
@@ -1028,6 +1029,7 @@
   <a class="sc-btn" href="#checkout">Start the Assessment</a>
 </div>
 
+<script src="/assets/territory-gate.js"></script>
 <script>
   // Lazy-load Stripe (perf pass 2026-07-15, split 2026-08-08 for D108).
   // Two stages now. PREP (cheap, no session): load Stripe.js and warm the
@@ -1039,10 +1041,12 @@
   (function () {
     var loadingEl = document.getElementById('checkout-loading');
     var prepped = false, stripeReady = false, started = false, wantMount = false;
+    var attempt = null;
     function fail() {
       if (loadingEl) loadingEl.style.display = 'none';
-      var e = document.getElementById('checkout-error');
-      if (e) { e.style.display = 'block'; e.querySelector('p').textContent = 'Something went wrong. Please refresh to try again.'; }
+      document.getElementById('checkout-container').style.display = 'none';
+      started = wantMount = false;
+      if (attempt) attempt.retry();
     }
     // Stage 1: cheap prep. Loads Stripe.js and warms the function. No session.
     function prepCheckout() {
@@ -1051,7 +1055,7 @@
       s.src = 'https://js.stripe.com/v3/';
       s.async = true;
       s.onload = function () { stripeReady = true; if (wantMount) initCheckout(); };
-      s.onerror = fail;
+      s.onerror = function () { prepped = false; if (wantMount) fail(); };
       document.head.appendChild(s);
       try {
         fetch('/.netlify/functions/create-checkout-session', {
@@ -1066,22 +1070,26 @@
         var stripe = Stripe('pk_live_51SeldyIGfptARFHlmwDW2fSKXaLczRV7pxTezrcSqmZXsv0NAUi5u8kxrl4xu0kxBOXMn8yJcJH2OArWJb18oiHw00hv5lHUK4');
         stripe.initEmbeddedCheckout({
           fetchClientSecret: function () {
-            return fetch('/.netlify/functions/create-checkout-session', {
-              method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan: 'gfvc' })
-            }).then(function (r) { return r.json(); }).then(function (d) { if (d.error) throw new Error(d.error); return d.clientSecret; });
+            return attempt.session();
           }
         }).then(function (checkout) {
           if (loadingEl) loadingEl.style.display = 'none';
+          document.getElementById('checkout-container').style.display = 'block';
           checkout.mount('#checkout-container');
           if (window.skTrack) window.skTrack('checkout_mount');
-        }).catch(function (err) { console.error('Checkout error:', err); fail(); });
-      } catch (err) { console.error('Checkout error:', err); fail(); }
+        }).catch(fail);
+      } catch { fail(); }
     }
     // Mount request: prep if needed, init the moment Stripe.js is ready.
     function mountCheckout() {
-      wantMount = true;
-      if (!prepped) prepCheckout();
-      if (stripeReady) initCheckout();
+      if (wantMount) return;
+      skTerritory.gate('gfvc', function (admission) {
+        attempt = admission;
+        wantMount = true;
+        loadingEl.style.display = 'block';
+        if (!prepped) prepCheckout();
+        if (stripeReady) initCheckout();
+      }, area);
     }
     var area = document.getElementById('checkout-area');
     if (area && 'IntersectionObserver' in window) {

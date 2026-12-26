@@ -1,0 +1,61 @@
+.skt-box {
+  box-sizing: border-box;
+  width: min(100%, 29rem);
+  margin: 0 auto;
+  padding: 0;
+  color: #211e1b;
+  background: var(--warm-white, #faf8f4);
+  text-align: left;
+  font: 400 1rem/1.5 'DM Sans', system-ui, sans-serif;
+  border: 0;
+}
+dialog.skt-box {
+  width: min(calc(100% - 2rem), 29rem);
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border-radius: 8px;
+  border-top: 4px solid var(--red, #c0392b);
+  box-shadow: 0 1rem 4rem #211e1b40;
+}
+.skt-box::backdrop { background: #211e1bb3; }
+.skt-box h2 {
+  margin: 0 0 8px;
+  color: inherit;
+  font: 600 clamp(1.4rem, 4vw, 1.8rem)/1.2 'Fraunces', Georgia, serif;
+  letter-spacing: -.025em;
+  text-align: left;
+}
+.skt-box p { margin: 0 0 16px; font: inherit; color: #554e49; text-align: left; }
+.skt-box #skt-msg { color: #9f271c; font-weight: 600; }
+.skt-box #skt-msg:empty { display: none; }
+.skt-box #skt-ein {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  color: inherit;
+  background: #fff;
+  font: 500 1rem/1.4 'IBM Plex Mono', monospace;
+  border: 1px solid #817971;
+  border-radius: 4px;
+}
+.skt-box #skt-ein[aria-invalid=true] { border-color: #9f271c; }
+.skt-box label { display: flex; align-items: center; gap: 10px; padding: 12px 0; cursor: pointer; }
+.skt-box input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--red, #c0392b); }
+.skt-box .skt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+.skt-box .skt-go, .skt-box .skt-cancel {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.skt-box .skt-go { background: var(--red, #c0392b); color: white; }
+.skt-box .skt-go:hover { background: #982c21; color: white; }
+.skt-box .skt-cancel { background: transparent; color: #554e49; }
+.skt-box .skt-cancel:hover { text-decoration: underline; }
+.skt-box :focus-visible { outline: 2px solid #211e1b; outline-offset: 3px; }
+.skt-box :disabled { opacity: .6; cursor: default; }
