@@ -1,10 +1,70 @@
-// Relays the /check-intake form to the Google Apps Script intake sheet
-// SERVER-SIDE, so the browser gets a real success/failure verdict instead of
-// the opaque no-cors response that used to show "success" even when the row
-// never landed. The 48-hour clock starts at submit; a silently lost intake is
-// a refund, so this function only reports ok:true after Google acknowledges.
+// The browser receives success only when the selected store confirms the intake.
+// The 48-hour clock starts at submit. Keep existing traffic on the sheet until
+// the Xano order and review flow is explicitly enabled on the server.
 const GOOGLE_SHEET_URL =
   "https://script.google.com/macros/s/AKfycbxcV9lFHnJ-41TOTZRn2hJYSb2vj_vbXMvVUFA9z_Ao_ILu_Tt7e-lAUM1a3qXYKDrZVg/exec";
+
+// This endpoint also serves non-Assessment orders. Migrate only Stripe GFVA
+// questionnaires. Sponsored seats have a separate proof of purchase.
+const SEAT = /^SEAT_[A-Za-z0-9]{20,40}$/;
+const XANO_ORIGIN = "https://xstb-yctn-kvma.n7d.xano.io";
+const INTAKE_FIELDS = [
+  "email", "first_name", "last_name", "org_name", "org_state", "org_website",
+  "program_summary", "ein", "grant_revenue_share", "funding_concern",
+];
+
+function intakeError(status) {
+  return Response.json({ ok: false, error: "Could not record the Assessment. Please try again." }, { status });
+}
+
+async function recordAssessment(payload) {
+  const { GFVA_INTAKE_STORE, GFVA_XANO_INTAKE_URL, GFVA_XANO_INTAKE_TOKEN } = process.env;
+  const session = payload.stripe_session_id;
+  if (typeof session !== "string" || !/^cs_(test|live)_[A-Za-z0-9]+$/.test(session) || session.length > 255) {
+    return intakeError(400);
+  }
+
+  // Never forward browser claims about payment, approval, affiliation or credit.
+  // Xano verifies Stripe independently and timestamps the intake on receipt.
+  const intake = { plan: "gfvc", stripe_session_id: session };
+  for (const key of INTAKE_FIELDS) {
+    const value = payload[key] ?? "";
+    if (typeof value !== "string") return intakeError(400);
+    intake[key] = value.trim();
+  }
+  if (!intake.email || !intake.org_name) return intakeError(400);
+  const body = JSON.stringify(intake);
+  if (Buffer.byteLength(body) > 65536) return intakeError(413);
+
+  // Never silently switch stores on a timeout or partial configuration. The
+  // write could already have succeeded. Retrying with the same session is safe.
+  if (GFVA_INTAKE_STORE !== "xano" || !GFVA_XANO_INTAKE_TOKEN?.trim() ||
+      !URL.canParse(GFVA_XANO_INTAKE_URL)) return intakeError(503);
+  try {
+    const url = new URL(GFVA_XANO_INTAKE_URL);
+    if (url.origin !== XANO_ORIGIN || url.username || url.password || url.search || url.hash ||
+        !/^\/api:[A-Za-z0-9_-]+\/gfva\/intake$/.test(url.pathname)) return intakeError(503);
+
+    const res = await fetch(url, {
+      method: "POST",
+      redirect: "error",
+      signal: AbortSignal.timeout(8000),
+      headers: {
+        "Authorization": "Bearer " + GFVA_XANO_INTAKE_TOKEN,
+        "Content-Type": "application/json",
+      },
+      body,
+    });
+    if (res.status !== 200 && res.status !== 201) return intakeError(502);
+    const saved = await res.json();
+    if (saved?.recorded !== true || saved.stripe_session_id !== session ||
+        typeof saved.duplicate !== "boolean") return intakeError(502);
+    return Response.json({ ok: true, duplicate: saved.duplicate });
+  } catch {
+    // Do not expose the questionnaire, session ID, response body or auth details.
+    return intakeError(502);
+  }
+}
 
 export default async (req) => {
   if (req.method !== "POST") {
@@ -37,6 +97,12 @@ export default async (req) => {
       status: 400,
       headers: { "Content-Type": "application/json" },
     });
+  }
+
+  const seat = typeof payload.stripe_session_id === "string" && SEAT.test(payload.stripe_session_id);
+  if (payload.plan === "gfvc" && !seat &&
+      (process.env.GFVA_INTAKE_STORE ?? "sheet") !== "sheet") {
+    return recordAssessment(payload);
   }
 
   // 8s, not 20s: a Netlify function is killed at 10s, so a 20s abort never

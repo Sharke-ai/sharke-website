@@ -387,10 +387,9 @@
 </main>
 
 <script>
-  // -- Stripe return params (plan defaults to gfvc: this page belongs to the Assessment) --
+  // This form always collects an Assessment. The server checks the actual purchase.
   var params = new URLSearchParams(window.location.search);
   var sessionId = params.get('session_id') || '';
-  var plan = params.get('plan') || 'gfvc';
 
   // -- Funnel analytics (2026-08-03). THE MONEY MOMENT IS ON THIS PAGE, NOT ON /ed.
   //    Stripe's embedded checkout redirects the top-level page to this return_url when
@@ -519,7 +518,7 @@
     // (A-S) stays aligned; the grant-verdict fields are simply empty here.
     var payload = {
       stripe_session_id: sessionId,
-      plan: plan,
+      plan: 'gfvc',
       first_name: firstName,
       last_name: lastName,
       email: email,
@@ -541,9 +540,7 @@
       submitted_at: new Date().toISOString()
     };
 
-    // POST through our own Netlify function, which relays to the shared Apps
-    // Script intake sheet server-side and returns a REAL verdict. The old
-    // direct no-cors POST could show success while the row never landed.
+    // Only show success once the server confirms it recorded this intake.
     fetch('/.netlify/functions/submit-intake', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
